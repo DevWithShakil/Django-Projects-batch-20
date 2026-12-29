@@ -1,0 +1,21 @@
+{% extends "home/base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>📖 {{ book.title }}</h1>
+    <p>✍️ by {{ book.author }}</p>
+    <p>📄 {{ book.pages }} pages &nbsp;|&nbsp; ⭐ {{ book.rating }}/5</p>
+    <p>📅 Added on: {{ book.added_on }}</p>
+
+    {% if book.is_favorite %}
+    <p class="badge">⭐ One of my favorites!</p>
+    {% endif %}
+
+    <h3>Summary</h3>
+    <p>{{ book.summary|default:"No summary written yet." }}</p>
+
+    <a class="btn" href="{% url 'book_list' %}">⬅ Back to Collection</a>
+</div>
+{% endblock %}

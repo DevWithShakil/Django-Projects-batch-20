@@ -1,0 +1,20 @@
+{% extends "home/base.html" %}
+{% block title %} {{heading}} {% endblock %}
+
+{% block content %}
+
+<section class="card">
+    <h1>{{heading}}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Save Now</button>
+    </form>
+
+    <p>
+        <a href="{% url 'todo:task_list' %}">Go back to task list -></a>
+    </p>
+</section>
+
+{% endblock %}

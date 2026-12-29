@@ -1,0 +1,21 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Education | {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">MY LEARNING JOURNEY</p>
+    <h1>Education 🎓</h1>
+    <div class="grid">
+        {% for item in profile.education %}
+        <article class="mini-card">
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.place }}</p>
+            <span class="badge">{{ item.year }}</span>
+        </article>
+        {% empty %}
+        <p>My learning journey is just getting started!</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

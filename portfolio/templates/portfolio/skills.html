@@ -1,0 +1,20 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Skills | {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="eyebrow">THINGS I CAN DO</p>
+    <h1>My Skills 🚀</h1>
+    <div class="skill-list">
+        {% for skill in profile.skills %}
+        <span class="skill">⭐ {{ skill }}</span>
+        {% empty %}
+        <p>My first skill is being curious!</p>
+        {% endfor %}
+    </div>
+    {% if profile.skills %}
+    <p class="small-note">I am learning something new every day!</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "home/base.html" %}
+{% block title %} {{task.title}} {% endblock %}
+
+{% block content %}
+
+<section class="card">
+    <p>
+        <a class="btn" href="{% url 'todo:task_update' task.pk %}">Edit</a>
+        <a class="btn" href="{% url 'todo:task_delete' task.pk %}">Delete</a>
+    </p>
+
+    <h1>{{task.title}}</h1>
+    <p>{{task.note|default:"Empty note for this task"}}</p>
+
+    <p>
+        Task Progress:
+        {% if task.is_done %}
+        <span>Completed</span>
+        {% else %}
+        <span>Pending</span>
+        {% endif %}
+    </p>
+    <a href="{% url 'todo:task_list' %}">Go back to task list -></a>
+</section>
+
+{% endblock %}

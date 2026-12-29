@@ -1,0 +1,29 @@
+{% extends "home/base.html" %}
+
+{% block title %}{{ heading }}{% endblock %}
+
+{% block content %}
+<h1>{{ heading }}</h1>
+<p>Total: {{ books|length }} books</p>
+
+<p>
+    <a class="btn" href="{% url 'book_list' %}">📚 All Books</a>
+    <a class="btn" href="{% url 'favorite_books' %}">⭐ Favorites</a>
+</p>
+
+{% for book in books %}
+<div class="card book-card">
+    <h2>
+        {{ book.title }}
+        {% if book.is_favorite %}⭐{% endif %}
+    </h2>
+    <p>✍️ {{ book.author }} &nbsp;|&nbsp; 📄 {{ book.pages }} pages</p>
+    <p class="rating">Rating: {{ book.rating }}/5</p>
+    <a class="btn" href="{% url 'book_detail' book.id %}">Read more →</a>
+</div>
+{% empty %}
+<div class="card">
+    <p>📭 No books yet! Add some from the admin panel.</p>
+</div>
+{% endfor %}
+{% endblock %}

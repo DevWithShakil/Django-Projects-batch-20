@@ -1,0 +1,16 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Home | {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="hero card">
+    <div>
+        <p class="eyebrow">WELCOME TO MY CORNER OF THE WEB</p>
+        <h1>Hi, I’m {{ profile.name }}! 👋</h1>
+        <p>{{ profile.bio }}</p>
+        <a class="button" href="{% url 'portfolio:skills' %}">See my skills →</a>
+    </div>
+    <img class="hero-image" src="{% static profile.image %}" alt="A profile photo or avatar of {{ profile.name }}">
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Contact | {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="card contact-card">
+    <img class="avatar" src="{% static profile.image %}" alt="{{ profile.name }} profile picture">
+    <p class="eyebrow">LET’S SAY HELLO</p>
+    <h1>{{ profile.name }}</h1>
+    <p class="role">{{ profile.role }}</p>
+    <p>{{ profile.bio }}</p>
+
+    <a class="button" href="mailto:{{ profile.email }}">Email me</a>
+
+    <h2>Find me online</h2>
+    <div class="social-links">
+        {% for social in profile.social_links %}
+        <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }} ↗</a>
+        {% empty %}
+        <span>Add a social link in views.py</span>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

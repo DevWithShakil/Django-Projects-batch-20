@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f4ff; padding: 30px; }
+        .card { background: white; max-width: 450px; margin: auto; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h2 { color: #2563eb; text-align: center; }
+        label { font-weight: bold; display: block; margin-top: 12px; }
+        input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; margin-top: 18px; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        .errorlist { color: #dc2626; font-size: 14px; margin: 4px 0 0; padding-left: 18px; }
+        .success { background: #dcfce7; color: #166534; padding: 10px; border-radius: 6px; margin-bottom: 12px; text-align: center; }
+        .student-list { max-width: 450px; margin: 20px auto; background: white; padding: 15px 25px; border-radius: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Student Registration</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+        {% endfor %}
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<div class="student-list">
+    <h3>Registered Students</h3>
+    <ul>
+        {% for student in students %}
+            <li>{{ student.name }} ({{ student.age }} yrs) — {{ student.grade }}</li>
+        {% empty %}
+            <li>No students have registered yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
